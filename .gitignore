@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+
+# Credentials and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary and log files
+*.tmp
+*.temp
+*.log
+~$*

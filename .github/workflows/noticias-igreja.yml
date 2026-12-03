@@ -1,0 +1,46 @@
+name: Atualizar notícias da Igreja
+
+# Este repositório não tem workflow de publicação.
+# GitHub Pages não é ativado nem alterado aqui.
+# O job consulta a Sala de Imprensa e, se houver notícias novas,
+# grava dados/noticias-igreja.json e envia o arquivo para a branch atual.
+# O site publicado só recebe esse JSON quando o processo que já publica
+# o repositório incluir o arquivo. Se a publicação for manual, envie
+# dados/noticias-igreja.json junto com o restante do site. Se no futuro
+# existir um job de deploy, ele deve rodar depois desta atualização,
+# sem mudar o hosting atual.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Consultar a Sala de Imprensa
+        run: node scripts/atualizar-noticias-igreja.js
+
+      - name: Enviar o JSON se houver notícias novas
+        run: |
+          git add dados/noticias-igreja.json dados/noticias-igreja.js
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança no JSON."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza as notícias da Sala de Imprensa"
+          git push

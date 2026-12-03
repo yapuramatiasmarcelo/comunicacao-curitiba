@@ -1,82 +1,44 @@
 /* A página inicial, a agenda e o detalhe leem esta lista.
-   A inicial mostra somente datas de hoje em diante. A agenda lista todas, em ordem cronológica.
    id: letras minúsculas e hífens. Vira o endereço atividade.html?id=...
-   data: AAAA-MM-DD. Deixe mapa e inscricao como "" quando não houver link.
-   Substitua os textos e os links antes de publicar. */
+   data: AAAA-MM-DD. */
 window.CC_CATEGORIAS = [
-  { id: "devocional", nome: "Devocional" },
-  { id: "cultural", nome: "Cultural" },
-  { id: "servico", nome: "Serviço" },
-  { id: "jovens", nome: "Jovens" }
+  { id: "cultural", nome: "Cultural" }
 ];
 
 window.CC_ATIVIDADES = [
   {
-    id: "devocional-de-natal",
-    titulo: "Devocional de Natal",
-    data: "2026-12-05",
-    horario: "19h às 20h30",
-    local: "Capela do Centro",
-    endereco: "Endereço demonstrativo, 100 — Centro, Curitiba — PR",
-    estaca: "curitiba-centro",
-    categoria: "devocional",
-    publico: "Membros, familiares e amigos",
-    descricao: [
-      "Um encontro de fim de ano com hinos natalinos e uma mensagem breve, pensado para famílias e amigos.",
-      "Não é preciso inscrever-se. Chegue alguns minutos antes para sentar com calma."
-    ],
-    mapa: "https://www.google.com/maps/search/?api=1&query=Curitiba%2C%20Paran%C3%A1",
-    inscricao: ""
-  },
-  {
-    id: "noite-de-musica-natalina",
-    titulo: "Noite de música natalina",
-    data: "2026-12-12",
-    horario: "18h30 às 20h30",
-    local: "Capela do Boqueirão",
-    endereco: "Endereço demonstrativo, 250 — Boqueirão, Curitiba — PR",
-    estaca: "curitiba-sul",
+    id: "cantata-de-natal-pequeno-principe",
+    titulo: "Cantata de Natal no Hospital Pequeno Príncipe",
+    data: "2026-12-15",
+    horario: "19h às 20h",
+    local: "Hospital Pequeno Príncipe",
+    endereco: "Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR",
+    estaca: "multiestacas-curitiba",
     categoria: "cultural",
-    publico: "Famílias e amigos",
+    publico: "Venha cantar você também",
     descricao: [
-      "Apresentações preparadas por membros da estaca, com um momento final para cantar juntos.",
-      "A entrada é livre para famílias e amigos. Basta comparecer no horário."
+      "6ª edição da Cantata de Natal no Hospital Pequeno Príncipe, de Mãos que Ajudam — Multiestacas Curitiba, de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.",
+      "O que doar: giz de cera, caderno de pintura e fraldas descartáveis de todos os tamanhos.",
+      "Para cantar, acesse o QR code do cartaz e baixe as músicas da cantata."
     ],
-    mapa: "https://www.google.com/maps/search/?api=1&query=Boqueir%C3%A3o%2C%20Curitiba%20Paran%C3%A1",
-    inscricao: ""
-  },
-  {
-    id: "mutirao-de-servico",
-    titulo: "Mutirão de serviço",
-    data: "2027-01-16",
-    horario: "8h às 12h",
-    local: "Ponto de encontro do Bairro Alto",
-    endereco: "Endereço demonstrativo, 80 — Bairro Alto, Curitiba — PR",
-    estaca: "curitiba-norte",
-    categoria: "servico",
-    publico: "A partir de 16 anos",
-    descricao: [
-      "Uma manhã de pequenas tarefas em benefício da comunidade, com orientação no próprio local.",
-      "Use roupa confortável e leve uma garrafa de água. O grupo se reúne no ponto de encontro indicado."
-    ],
-    mapa: "",
-    inscricao: ""
-  },
-  {
-    id: "conferencia-de-jovens",
-    titulo: "Conferência de jovens",
-    data: "2027-02-06",
-    horario: "9h às 16h",
-    local: "Capela de São José dos Pinhais",
-    endereco: "Endereço demonstrativo, 40 — São José dos Pinhais — PR",
-    estaca: "sao-jose-dos-pinhais",
-    categoria: "jovens",
-    publico: "Jovens de 14 a 18 anos",
-    descricao: [
-      "Um dia com oficinas, mensagens e convívio para os jovens das estacas do conselho.",
-      "A inscrição desta amostra é apenas demonstrativa. Traga um lanche para o intervalo."
-    ],
-    mapa: "https://www.google.com/maps/search/?api=1&query=S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais%20Paran%C3%A1",
-    inscricao: "https://www.instagram.com/comunicacaocuritibaoficial/"
+    mapa: "https://www.google.com/maps/search/?api=1&query=Rua%20Desembargador%20Motta%2C%201070%2C%20%C3%81gua%20Verde%2C%20Curitiba%20PR",
+    inscricao: "",
+    imagens: [
+      {
+        src: "imagens/convite cantata.jpeg",
+        alt: "Convite da 6ª edição da Cantata de Natal no Hospital Pequeno Príncipe. Terça-feira, 15 de dezembro de 2026, das 19h às 20h, na Rua Desembargador Motta, 1070, Água Verde, Curitiba.",
+        legenda: "Convite"
+      },
+      {
+        src: "imagens/doar cantata.jpeg",
+        alt: "O que doar na Cantata de Natal: giz de cera, caderno de pintura e fraldas descartáveis de todos os tamanhos.",
+        legenda: "O que doar"
+      },
+      {
+        src: "imagens/baixe as musicas.jpeg",
+        alt: "Cartaz com o QR code para baixar as músicas da Cantata de Natal no Hospital Pequeno Príncipe.",
+        legenda: "Baixe as músicas"
+      }
+    ]
   }
 ];

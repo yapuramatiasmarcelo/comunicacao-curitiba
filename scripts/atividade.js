@@ -59,6 +59,24 @@
   });
   if (tituloDesc) tituloDesc.hidden = descricao.childNodes.length === 0;
 
+  var galeria = document.getElementById("atividade-imagens");
+  if (galeria && Array.isArray(atividade.imagens)) {
+    ui.limpar(galeria);
+    atividade.imagens.forEach(function (item) {
+      if (!item || !item.src) return;
+      var figura = ui.el("figure", { className: "revelar" });
+      var imagem = ui.el("img");
+      imagem.src = item.src;
+      imagem.alt = item.alt || "";
+      imagem.loading = "lazy";
+      imagem.decoding = "async";
+      figura.appendChild(imagem);
+      if (item.legenda) figura.appendChild(ui.el("figcaption", {}, item.legenda));
+      galeria.appendChild(figura);
+    });
+    galeria.hidden = galeria.childNodes.length === 0;
+  }
+
   var acoes = document.getElementById("atividade-acoes");
   var mapa = ui.criarLink(atividade.mapa, "Ver no mapa", "botao");
   var inscricao = ui.criarLink(atividade.inscricao, "Fazer inscrição", "botao botao-secundario");

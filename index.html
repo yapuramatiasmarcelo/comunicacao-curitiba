@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>document.documentElement.classList.add("js")</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
   <meta name="description" content="Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.">
   <title>Início — Comunicação Curitiba</title>
+  <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
   <link rel="icon" href="imagens/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="imagens/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/site.css">
 </head>
-<body>
+<body class="pagina-inicio">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="cabecalho">
     <div class="limite cabecalho-interno">
-      <a class="marca" href="index.html"><img src="imagens/icone.png" alt="" width="40" height="40">Comunicação Curitiba</a>
+      <a class="marca" href="index.html"><img src="imagens/icone.svg" alt="" width="40" height="40">Comunicação Curitiba</a>
       <nav class="menu" aria-label="Principal">
         <a href="index.html" aria-current="page">Início</a>
         <a href="agenda.html">Agenda</a>
@@ -27,23 +29,54 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
+    <img class="wireframe-pagina" src="imagens/wireframe-inicio.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
+    <section class="banner-natal" aria-labelledby="titulo-natal">
+      <div class="banner-video">
+        <iframe src="https://players.brightcove.net/1241706627001/bi4qWa4xw_default/index.html?videoId=6089845853001" title="O Menino Jesus" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <h2 id="titulo-natal">Comemore conosco o nascimento de Jesus Cristo neste Natal</h2>
+      <a class="botao" href="https://www.churchofjesuschrist.org/welcome/christmas?lang=por" target="_blank" rel="noopener noreferrer">Saiba mais<span class="somente-leitor"> (abre em uma nova aba)</span></a>
+    </section>
     <div class="limite">
-      <noscript>
-        <p class="aviso-js">Ative o JavaScript para ver a agenda e as notícias.</p>
-      </noscript>
-      <div class="hero">
+      <section class="secao" aria-labelledby="titulo-cantata">
+        <h2 id="titulo-cantata">Cantata de Natal no Hospital Pequeno Príncipe</h2>
+        <p class="cantata-resumo">6ª edição · Mãos que Ajudam — Multiestacas Curitiba</p>
+        <div class="galeria-cantata">
+          <figure class="revelar">
+            <img src="imagens/convite cantata.jpeg" width="960" height="1200" loading="lazy" decoding="async" alt="Convite da 6ª edição da Cantata de Natal no Hospital Pequeno Príncipe. Terça-feira, 15 de dezembro de 2026, das 19h às 20h, na Rua Desembargador Motta, 1070, Água Verde, Curitiba.">
+            <figcaption>Convite</figcaption>
+          </figure>
+          <figure class="revelar">
+            <img src="imagens/doar cantata.jpeg" width="960" height="1200" loading="lazy" decoding="async" alt="O que doar na Cantata de Natal: giz de cera, caderno de pintura e fraldas descartáveis de todos os tamanhos.">
+            <figcaption>O que doar</figcaption>
+          </figure>
+          <figure class="revelar">
+            <img src="imagens/baixe as musicas.jpeg" width="960" height="1200" loading="lazy" decoding="async" alt="Cartaz com o QR code para baixar as músicas da Cantata de Natal no Hospital Pequeno Príncipe.">
+            <figcaption>Baixe as músicas</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="secao secao-noticias-igreja" aria-labelledby="titulo-noticias-igreja">
+        <h2 id="titulo-noticias-igreja">Últimas notícias da Igreja</h2>
+        <div class="carrossel-igreja" id="carrossel-noticias-igreja" hidden>
+          <button type="button" class="carrossel-seta carrossel-anterior" id="noticias-igreja-anterior" aria-label="Notícia anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.4 4.6 8 12l7.4 7.4-1.4 1.4L5.2 12 14 3.2z"/></svg></button>
+          <div class="carrossel-viewport" tabindex="0" aria-roledescription="carrossel" aria-labelledby="titulo-noticias-igreja">
+            <div id="lista-noticias-igreja" class="carrossel-trilho"></div>
+          </div>
+          <button type="button" class="carrossel-seta carrossel-proximo" id="noticias-igreja-proximo" aria-label="Próxima notícia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m8.6 4.6 1.4-1.4L18.8 12 10 20.8l-1.4-1.4L16 12z"/></svg></button>
+          <div class="carrossel-rodape">
+            <p class="carrossel-contador" id="noticias-igreja-contador" aria-live="polite"></p>
+            <div class="carrossel-pontos" id="noticias-igreja-pontos" role="tablist" aria-label="Escolher notícia"></div>
+          </div>
+        </div>
+        <p id="noticias-igreja-vazio" class="mensagem-vazia" hidden>Não há comunicados disponíveis neste momento.</p>
+        <p class="noticias-igreja-mais"><a href="https://noticias-br.aigrejadejesuscristo.org/comunicados-da-imprensa" target="_blank" rel="noopener noreferrer">Ver todos os comunicados<span class="somente-leitor"> (abre em uma nova aba)</span></a></p>
+      </section>
+      <section class="secao hero" aria-labelledby="titulo-inicio">
         <p class="identidade">Comunicação oficial das estacas do Conselho Curitiba de <a href="https://www.churchofjesuschrist.org/callings?lang=por" target="_blank" rel="noopener noreferrer">A Igreja de Jesus Cristo dos Santos dos Últimos Dias<span class="somente-leitor"> (abre em uma nova aba)</span></a>.</p>
-        <h1>Atividades das estacas do Conselho Curitiba</h1>
+        <h1 id="titulo-inicio">Atividades das estacas do Conselho Curitiba</h1>
         <p>Confira a data, o horário, o local e o público de cada atividade, e saiba como participar.</p>
         <a class="botao" href="agenda.html">Ver agenda</a>
-      </div>
-      <section class="secao" aria-labelledby="titulo-proximas">
-        <div class="secao-cabeca">
-          <h2 id="titulo-proximas">Próximas atividades</h2>
-          <a href="agenda.html">Agenda completa</a>
-        </div>
-        <div id="lista-proximas" class="grade-atividades"></div>
-        <p id="sem-proximas" class="mensagem-vazia" hidden>Não há atividades futuras na agenda. <a href="agenda.html">Abrir a agenda</a></p>
       </section>
       <section class="secao" aria-labelledby="titulo-capelas">
         <div class="painel-capelas">
@@ -54,7 +87,7 @@
           <a class="botao" href="https://maps.churchofjesuschrist.org/" target="_blank" rel="noopener noreferrer">Buscar capela<span class="somente-leitor"> (abre em uma nova aba)</span></a>
         </div>
       </section>
-      <section class="secao" aria-labelledby="titulo-noticias">
+      <section class="secao" id="secao-noticias-locais" aria-labelledby="titulo-noticias">
         <div class="secao-cabeca">
           <h2 id="titulo-noticias">Notícias recentes</h2>
           <a href="noticias.html">Todas as notícias</a>
@@ -65,9 +98,10 @@
     </div>
   </main>
   <footer class="rodape">
-    <div class="limite rodape-grade">
+    <div class="limite">
+    <div class="rodape-grade">
       <div>
-        <p class="rodape-marca"><img src="imagens/icone.png" alt="" width="36" height="36">Comunicação Curitiba</p>
+        <p class="rodape-marca"><img src="imagens/icone.svg" alt="" width="36" height="36">Comunicação Curitiba</p>
         <p class="rodape-resumo">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
       </div>
       <nav aria-label="Links rápidos">
@@ -88,6 +122,8 @@
         </ul>
       </div>
     </div>
+    <p class="rodape-credito">Desenvolvido por <a href="https://vamelun.com/" target="_blank" rel="noopener noreferrer"><img src="imagens/logo vamelun.svg" alt="Vamelun" width="52" height="52"><span class="somente-leitor"> (abre em uma nova aba)</span></a></p>
+    </div>
   </footer>
   <script src="dados/estacas.js"></script>
   <script src="dados/atividades.js"></script>
@@ -95,5 +131,10 @@
   <script src="scripts/comum.js"></script>
   <script src="scripts/cartoes.js"></script>
   <script src="scripts/inicio.js"></script>
+  <script src="dados/noticias-igreja.js"></script>
+  <script src="scripts/noticias-igreja.js"></script>
+  <script src="scripts/revelar.js"></script>
+  <script src="scripts/cookies.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 </body>
 </html>

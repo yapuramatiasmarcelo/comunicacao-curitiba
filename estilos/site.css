@@ -54,9 +54,10 @@ a:hover {
   color: var(--petroleo-escuro);
 }
 
-:focus-visible {
+:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--petroleo);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 #conteudo:focus {
@@ -180,10 +181,26 @@ a:hover {
 }
 
 .pagina {
+  position: relative;
   padding-top: 1.15rem;
   padding-bottom: 3rem;
 }
 
+.wireframe-pagina {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.pagina-inicio { --wireframe: url("../imagens/wireframe-inicio.svg"); }
+.pagina-agenda { --wireframe: url("../imagens/wireframe-agenda.svg"); }
+.pagina-noticias { --wireframe: url("../imagens/wireframe-noticias.svg"); }
+.pagina-sobre { --wireframe: url("../imagens/wireframe-sobre.svg"); }
+.pagina-atividade { --wireframe: url("../imagens/wireframe-atividade.svg"); }
 .hero h1,
 .cabeca-pagina h1 {
   font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.55rem);
@@ -191,6 +208,51 @@ a:hover {
 
 .cabeca-pagina {
   margin-bottom: 1.5rem;
+}
+
+.banner-natal {
+  margin-top: -1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.banner-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+@media (min-width: 700px) {
+  .banner-video {
+    height: min(56vh, 560px);
+    aspect-ratio: auto;
+  }
+}
+
+.banner-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.banner-natal h2 {
+  max-width: 16em;
+  margin: 1.5rem auto 0.25rem;
+  padding-inline: 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.85rem, 1.1rem + 2.4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  color: #1c1c1c;
+}
+
+.banner-natal .botao {
+  display: flex;
+  width: max-content;
+  margin: 1.15rem auto 0.35rem;
 }
 
 .hero .identidade {
@@ -217,6 +279,12 @@ a:hover {
   margin-top: 1.75rem;
   padding-top: 1.35rem;
   border-top: 1px solid var(--linha);
+}
+
+.limite > .secao:first-child {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .secao-cabeca {
@@ -273,13 +341,23 @@ a:hover {
 }
 
 .cartao-atividade {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cartao-atividade .cartao-movimento {
   display: grid;
   grid-template-areas:
     "data"
     "corpo"
     "acao";
   gap: 0.75rem;
+  min-width: 0;
   padding: 0.85rem;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--branco);
 }
 
 .cartao-data {
@@ -487,6 +565,260 @@ a:hover {
   font-weight: 600;
 }
 
+.secao-noticias-igreja {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+}
+
+.cantata-resumo {
+  margin: 0 0 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.galeria-cantata {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.galeria-cantata figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.galeria-cantata img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background-color: #f4f1ea;
+  background-image: var(--wireframe);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.galeria-cantata figcaption {
+  margin-top: 0.45rem;
+  color: var(--marinho);
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .galeria-cantata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .galeria-cantata {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.carrossel-igreja {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "anterior trilho proximo"
+    "pontos pontos pontos";
+  gap: 0.35rem 0.45rem;
+  align-items: center;
+  width: min(100%, 1100px);
+  min-width: 0;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.carrossel-anterior { grid-area: anterior; }
+.carrossel-viewport {
+  grid-area: trilho;
+  min-width: 0;
+  overflow: hidden;
+}
+.carrossel-proximo { grid-area: proximo; }
+.carrossel-rodape { grid-area: pontos; }
+
+.carrossel-trilho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .carrossel-trilho {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .carrossel-trilho {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cartao-noticia-igreja {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.cartao-noticia-igreja .cartao-movimento {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--branco);
+  padding: 0 0 1.1rem;
+}
+
+.cartao-midia {
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.cartao-noticia-igreja img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  background-color: #e7eef1;
+  background-image: var(--wireframe);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.lista-editorial .cartao-noticia-igreja img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.cartao-noticia-corpo {
+  padding: 1rem 1.3rem 0;
+}
+
+.carrossel-seta,
+.carrossel-ponto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--petroleo);
+  cursor: pointer;
+}
+
+.carrossel-seta svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.carrossel-seta:hover {
+  border-color: var(--petroleo);
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
+.carrossel-seta:disabled,
+.carrossel-seta:disabled:hover {
+  opacity: 0.4;
+  border-color: var(--linha);
+  background: var(--branco);
+  color: var(--petroleo);
+  cursor: default;
+}
+
+.carrossel-pontos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem;
+  max-width: 100%;
+}
+
+.carrossel-contador {
+  margin: 0 0 0.15rem;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .carrossel-pontos {
+    display: none;
+  }
+
+  .carrossel-contador {
+    margin: 0.2rem 0 0;
+  }
+}
+
+.carrossel-ponto {
+  width: 28px;
+  height: 28px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.carrossel-ponto::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #b7c4cb;
+}
+
+.carrossel-ponto[aria-current="true"]::before {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--petroleo);
+}
+
+.cartao-noticia-igreja time {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cartao-noticia-igreja h2,
+.cartao-noticia-igreja h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.cartao-noticia-igreja a,
+.noticias-igreja-mais a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.noticias-igreja-mais {
+  margin: 0.85rem 0 0;
+}
+
 .leitura,
 .lista-editorial,
 .painel-atividade,
@@ -591,6 +923,31 @@ a:hover {
   height: 36px;
 }
 
+.rodape-credito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.35rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+.rodape-credito a {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.rodape-credito img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
 .rodape-resumo {
   margin-top: 0.45rem;
   max-width: 28rem;
@@ -685,10 +1042,26 @@ a:hover {
   }
 }
 
+@media (max-width: 639px) {
+  .banner-natal {
+    margin-top: -1rem;
+  }
+
+  .banner-natal h2 {
+    max-width: 12em;
+    margin-top: 1.15rem;
+    font-size: 1.65rem;
+  }
+}
+
 @media (min-width: 640px) {
   .pagina {
     padding-top: 1.8rem;
     padding-bottom: 4rem;
+  }
+
+  .banner-natal {
+    margin-top: -1.8rem;
   }
 
   .hero .botao {
@@ -714,7 +1087,7 @@ a:hover {
     gap: 1.5rem;
   }
 
-  .cartao-atividade {
+  .cartao-atividade .cartao-movimento {
     grid-template-columns: 7rem minmax(0, 1fr) auto;
     grid-template-areas: "data corpo acao";
     align-items: center;
@@ -760,8 +1133,94 @@ a:hover {
   }
 }
 
+.aviso-cookies {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--linha);
+  background: var(--branco);
+  box-shadow: 0 -8px 24px rgba(24, 43, 60, 0.12);
+}
+
+.aviso-cookies-interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+  padding-right: 4.5rem;
+}
+
+.aviso-cookies-titulo {
+  flex: 1 1 100%;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.aviso-cookies-interno p:not(.aviso-cookies-titulo) {
+  flex: 1 1 18rem;
+  max-width: 46rem;
+  color: var(--texto);
+}
+
+.aviso-cookies-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.js .revelar.revelado {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+  transition-delay: var(--revelar-atraso, 0ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cartao-movimento {
+    transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+  }
+
+  .cartao-movimento:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(24, 43, 60, 0.12);
+  }
+
+  .cartao-midia img {
+    transition: transform 300ms ease-out;
+  }
+
+  .cartao-movimento:hover .cartao-midia img {
+    transform: scale(1.04);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .js .revelar,
+  .js .revelar.revelado {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cartao-movimento,
+  .cartao-movimento:hover,
+  .cartao-midia img,
+  .cartao-movimento:hover .cartao-midia img {
+    transform: none;
+    transition: none;
+    box-shadow: none;
   }
 }

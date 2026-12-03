@@ -1,7 +1,4 @@
-/* Para incluir uma estaca, copie um objeto e use o mesmo id no campo estaca da atividade. */
+/* Organização indicada nos cartazes oficiais da Cantata de Natal. */
 window.CC_ESTACAS = [
-  { id: "curitiba-centro", nome: "Estaca Curitiba Centro" },
-  { id: "curitiba-norte", nome: "Estaca Curitiba Norte" },
-  { id: "curitiba-sul", nome: "Estaca Curitiba Sul" },
-  { id: "sao-jose-dos-pinhais", nome: "Estaca São José dos Pinhais" }
+  { id: "multiestacas-curitiba", nome: "Mãos que Ajudam — Multiestacas Curitiba" }
 ];

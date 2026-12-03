@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>document.documentElement.classList.add("js")</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
   <meta name="description" content="Detalhes de uma atividade das estacas do Conselho Curitiba.">
   <title>Atividade — Comunicação Curitiba</title>
+  <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
   <link rel="icon" href="imagens/favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="imagens/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,11 +15,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/site.css">
 </head>
-<body>
+<body class="pagina-atividade">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="cabecalho">
     <div class="limite cabecalho-interno">
-      <a class="marca" href="index.html"><img src="imagens/icone.png" alt="" width="40" height="40">Comunicação Curitiba</a>
+      <a class="marca" href="index.html"><img src="imagens/icone.svg" alt="" width="40" height="40">Comunicação Curitiba</a>
       <nav class="menu" aria-label="Principal">
         <a href="index.html">Início</a>
         <a href="agenda.html">Agenda</a>
@@ -27,6 +29,7 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
+    <img class="wireframe-pagina" src="imagens/wireframe-atividade.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
     <div class="limite">
       <noscript>
         <p class="aviso-js">Ative o JavaScript para ver os detalhes da atividade. <a href="agenda.html">Voltar à agenda</a></p>
@@ -64,6 +67,7 @@
         </dl>
         <h2 id="titulo-descricao">Sobre a atividade</h2>
         <div id="atividade-descricao" class="descricao"></div>
+        <div id="atividade-imagens" class="galeria-cantata" hidden></div>
         <div class="acoes" id="atividade-acoes"></div>
       </article>
       <section id="atividade-ausente" class="atividade-ausente" hidden>
@@ -74,9 +78,10 @@
     </div>
   </main>
   <footer class="rodape">
-    <div class="limite rodape-grade">
+    <div class="limite">
+    <div class="rodape-grade">
       <div>
-        <p class="rodape-marca"><img src="imagens/icone.png" alt="" width="36" height="36">Comunicação Curitiba</p>
+        <p class="rodape-marca"><img src="imagens/icone.svg" alt="" width="36" height="36">Comunicação Curitiba</p>
         <p class="rodape-resumo">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
       </div>
       <nav aria-label="Links rápidos">
@@ -97,10 +102,15 @@
         </ul>
       </div>
     </div>
+    <p class="rodape-credito">Desenvolvido por <a href="https://vamelun.com/" target="_blank" rel="noopener noreferrer"><img src="imagens/logo vamelun.svg" alt="Vamelun" width="52" height="52"><span class="somente-leitor"> (abre em uma nova aba)</span></a></p>
+    </div>
   </footer>
   <script src="dados/estacas.js"></script>
   <script src="dados/atividades.js"></script>
   <script src="scripts/comum.js"></script>
   <script src="scripts/atividade.js"></script>
+  <script src="scripts/revelar.js"></script>
+  <script src="scripts/cookies.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 </body>
 </html>

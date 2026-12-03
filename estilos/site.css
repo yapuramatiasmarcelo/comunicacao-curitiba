@@ -50,6 +50,11 @@ a {
   color: var(--petroleo);
 }
 
+.pagina a:not(.botao) {
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
 a:hover {
   color: var(--petroleo-escuro);
 }
@@ -201,7 +206,7 @@ a:focus-visible {
 .pagina-noticias { --wireframe: url("../imagens/wireframe-noticias.svg"); }
 .pagina-sobre { --wireframe: url("../imagens/wireframe-sobre.svg"); }
 .pagina-atividade { --wireframe: url("../imagens/wireframe-atividade.svg"); }
-.hero h1,
+.hero h2,
 .cabeca-pagina h1 {
   font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.55rem);
 }
@@ -237,7 +242,7 @@ a:focus-visible {
   border: 0;
 }
 
-.banner-natal h2 {
+.banner-natal h1 {
   max-width: 16em;
   margin: 1.5rem auto 0.25rem;
   padding-inline: 1rem;
@@ -760,6 +765,27 @@ a:focus-visible {
   text-align: center;
 }
 
+.carrossel-pausa {
+  display: block;
+  min-height: 44px;
+  margin: 0.15rem auto 0.35rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--petroleo);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.carrossel-pausa:hover {
+  border-color: var(--petroleo);
+  background: var(--petroleo);
+  color: var(--branco);
+}
+
 @media (max-width: 699px) {
   .carrossel-pontos {
     display: none;
@@ -1047,7 +1073,7 @@ a:focus-visible {
     margin-top: -1rem;
   }
 
-  .banner-natal h2 {
+  .banner-natal h1 {
     max-width: 12em;
     margin-top: 1.15rem;
     font-size: 1.65rem;

@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.">
   <title>Início — Comunicação Curitiba</title>
   <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
@@ -29,12 +30,12 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
-    <img class="wireframe-pagina" src="imagens/wireframe-inicio.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
+    <img class="wireframe-pagina" src="imagens/wireframe-inicio.svg" alt="" width="1100" height="640" decoding="async" loading="lazy" fetchpriority="low" aria-hidden="true">
     <section class="banner-natal" aria-labelledby="titulo-natal">
       <div class="banner-video">
         <iframe src="https://players.brightcove.net/1241706627001/bi4qWa4xw_default/index.html?videoId=6089845853001" title="O Menino Jesus" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <h2 id="titulo-natal">Comemore conosco o nascimento de Jesus Cristo neste Natal</h2>
+      <h1 id="titulo-natal">Comemore conosco o nascimento de Jesus Cristo neste Natal</h1>
       <a class="botao" href="https://www.churchofjesuschrist.org/welcome/christmas?lang=por" target="_blank" rel="noopener noreferrer">Saiba mais<span class="somente-leitor"> (abre em uma nova aba)</span></a>
     </section>
     <div class="limite">
@@ -66,6 +67,7 @@
           <button type="button" class="carrossel-seta carrossel-proximo" id="noticias-igreja-proximo" aria-label="Próxima notícia"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m8.6 4.6 1.4-1.4L18.8 12 10 20.8l-1.4-1.4L16 12z"/></svg></button>
           <div class="carrossel-rodape">
             <p class="carrossel-contador" id="noticias-igreja-contador"></p>
+            <button type="button" class="carrossel-pausa" id="noticias-igreja-pausa" aria-pressed="false">Pausar</button>
             <div class="carrossel-pontos" id="noticias-igreja-pontos" role="tablist" aria-label="Escolher notícia"></div>
           </div>
         </div>
@@ -74,7 +76,7 @@
       </section>
       <section class="secao hero" aria-labelledby="titulo-inicio">
         <p class="identidade">Comunicação oficial das estacas do Conselho Curitiba de <a href="https://www.churchofjesuschrist.org/callings?lang=por" target="_blank" rel="noopener noreferrer">A Igreja de Jesus Cristo dos Santos dos Últimos Dias<span class="somente-leitor"> (abre em uma nova aba)</span></a>.</p>
-        <h1 id="titulo-inicio">Atividades das estacas do Conselho Curitiba</h1>
+        <h2 id="titulo-inicio">Atividades das estacas do Conselho Curitiba</h2>
         <p>Confira a data, o horário, o local e o público de cada atividade, e saiba como participar.</p>
         <a class="botao" href="agenda.html">Ver agenda</a>
       </section>
@@ -135,6 +137,6 @@
   <script src="scripts/noticias-igreja.js"></script>
   <script src="scripts/revelar.js"></script>
   <script src="scripts/cookies.js"></script>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 </body>
 </html>

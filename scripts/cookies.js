@@ -44,6 +44,7 @@
 
   aviso.className = "aviso-cookies";
   aviso.setAttribute("role", "dialog");
+  aviso.setAttribute("aria-modal", "true");
   aviso.setAttribute("aria-labelledby", "titulo-cookies");
   aviso.setAttribute("aria-describedby", "texto-cookies");
   caixa.className = "limite aviso-cookies-interno";
@@ -67,6 +68,17 @@
 
   aceitar.addEventListener("click", function () { fechar("aceito"); });
   recusar.addEventListener("click", function () { fechar("recusado"); });
+  aviso.addEventListener("keydown", function (evento) {
+    if (evento.key !== "Tab") return;
+    var foco = document.activeElement;
+    if (evento.shiftKey && foco === aceitar) {
+      evento.preventDefault();
+      recusar.focus();
+    } else if (!evento.shiftKey && foco === recusar) {
+      evento.preventDefault();
+      aceitar.focus();
+    }
+  });
   acoes.appendChild(aceitar);
   acoes.appendChild(recusar);
   caixa.appendChild(titulo);
@@ -74,4 +86,5 @@
   caixa.appendChild(acoes);
   aviso.appendChild(caixa);
   document.body.appendChild(aviso);
+  aceitar.focus();
 })();

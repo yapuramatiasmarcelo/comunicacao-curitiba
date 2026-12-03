@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Agenda da Cantata de Natal no Hospital Pequeno Príncipe.">
   <title>Agenda — Comunicação Curitiba</title>
   <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
@@ -29,15 +30,21 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
-    <img class="wireframe-pagina" src="imagens/wireframe-agenda.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
+    <img class="wireframe-pagina" src="imagens/wireframe-agenda.svg" alt="" width="1100" height="640" decoding="async" loading="lazy" fetchpriority="low" aria-hidden="true">
     <div class="limite">
-      <noscript>
-        <p class="aviso-js">Ative o JavaScript para ver a agenda.</p>
-      </noscript>
       <div class="cabeca-pagina">
         <h1>Agenda</h1>
         <p class="intro">A data, o horário e o endereço das atividades oficiais.</p>
       </div>
+      <noscript>
+        <article class="cartao-atividade">
+          <h2>Cantata de Natal no Hospital Pequeno Príncipe</h2>
+          <p>Terça-feira, 15 de dezembro de 2026, das 19h às 20h.</p>
+          <p>Hospital Pequeno Príncipe. Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR.</p>
+          <p>Público: Venha cantar você também.</p>
+          <p><a href="atividade.html?id=cantata-de-natal-pequeno-principe">Ver detalhes</a></p>
+        </article>
+      </noscript>
       <div id="lista-atividades" class="lista-agenda" aria-label="Atividades"></div>
     </div>
   </main>
@@ -76,6 +83,6 @@
   <script src="scripts/agenda.js"></script>
   <script src="scripts/revelar.js"></script>
   <script src="scripts/cookies.js"></script>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 </body>
 </html>

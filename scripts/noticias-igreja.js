@@ -5,6 +5,7 @@
   var anterior = document.getElementById("noticias-igreja-anterior");
   var proximo = document.getElementById("noticias-igreja-proximo");
   var pontos = document.getElementById("noticias-igreja-pontos");
+  var pausaBotao = document.getElementById("noticias-igreja-pausa");
   if (!carrossel || !lista) return;
 
   function mostrarVazio() {
@@ -164,7 +165,15 @@
   }
 
   var timer = 0;
-  var pausas = { ponteiro: false, toque: false, foco: false, oculto: false };
+  var pausas = { ponteiro: false, toque: false, foco: false, oculto: false, manual: false };
+
+  function atualizarPausa() {
+    if (!pausaBotao) return;
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pausaBotao.hidden = reduzido || limiteInicio() === 0;
+    pausaBotao.setAttribute("aria-pressed", pausas.manual ? "true" : "false");
+    pausaBotao.textContent = pausas.manual ? "Continuar" : "Pausar";
+  }
 
   function parar() {
     if (!timer) return;
@@ -173,13 +182,21 @@
   }
 
   function deveRodar() {
-    return limiteInicio() > 0 && !pausas.ponteiro && !pausas.toque && !pausas.foco && !pausas.oculto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return limiteInicio() > 0 && !pausas.manual && !pausas.ponteiro && !pausas.toque && !pausas.foco && !pausas.oculto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   function iniciar() {
     parar();
+    atualizarPausa();
     if (!deveRodar()) return;
     timer = window.setInterval(function () { avancar(1); }, 6000);
+  }
+
+  if (pausaBotao) {
+    pausaBotao.addEventListener("click", function () {
+      pausas.manual = !pausas.manual;
+      iniciar();
+    });
   }
 
   anterior.addEventListener("click", function () { avancar(-1); });
@@ -220,14 +237,15 @@
       iniciar();
     });
   }
-  carrossel.addEventListener("focusin", function () {
-    pausas.foco = true;
-    parar();
-  });
-  carrossel.addEventListener("focusout", function (evento) {
-    if (carrossel.contains(evento.relatedTarget)) return;
-    pausas.foco = false;
-    iniciar();
+  function focoPausa() {
+    var ativo = document.activeElement;
+    pausas.foco = !!(ativo && ativo !== pausaBotao && carrossel.contains(ativo));
+    if (pausas.foco) parar();
+    else iniciar();
+  }
+  carrossel.addEventListener("focusin", focoPausa);
+  carrossel.addEventListener("focusout", function () {
+    window.setTimeout(focoPausa, 0);
   });
   document.addEventListener("visibilitychange", function () {
     pausas.oculto = document.hidden;

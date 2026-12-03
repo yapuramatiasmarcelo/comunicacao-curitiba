@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Comunicados oficiais da Sala de Imprensa de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.">
   <title>Notícias — Comunicação Curitiba</title>
   <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
@@ -29,10 +30,10 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
-    <img class="wireframe-pagina" src="imagens/wireframe-noticias.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
+    <img class="wireframe-pagina" src="imagens/wireframe-noticias.svg" alt="" width="1100" height="640" decoding="async" loading="lazy" fetchpriority="low" aria-hidden="true">
     <div class="limite">
       <noscript>
-        <p class="aviso-js">Ative o JavaScript para ver as notícias.</p>
+        <p class="aviso-js">Os comunicados oficiais também estão na Sala de Imprensa, no link abaixo.</p>
       </noscript>
       <div class="cabeca-pagina">
         <h1>Notícias</h1>
@@ -78,6 +79,6 @@
   <script src="scripts/noticias.js"></script>
   <script src="scripts/revelar.js"></script>
   <script src="scripts/cookies.js"></script>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 </body>
 </html>

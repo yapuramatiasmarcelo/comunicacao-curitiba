@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182B3C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Detalhes de uma atividade das estacas do Conselho Curitiba.">
   <title>Atividade — Comunicação Curitiba</title>
   <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
@@ -29,10 +30,18 @@
     </div>
   </header>
   <main id="conteudo" class="pagina" tabindex="-1">
-    <img class="wireframe-pagina" src="imagens/wireframe-atividade.svg" alt="" width="1100" height="640" decoding="async" fetchpriority="high">
+    <img class="wireframe-pagina" src="imagens/wireframe-atividade.svg" alt="" width="1100" height="640" decoding="async" loading="lazy" fetchpriority="low" aria-hidden="true">
     <div class="limite">
       <noscript>
-        <p class="aviso-js">Ative o JavaScript para ver os detalhes da atividade. <a href="agenda.html">Voltar à agenda</a></p>
+        <article>
+          <p><a href="agenda.html">Voltar à agenda</a></p>
+          <h1>Cantata de Natal no Hospital Pequeno Príncipe</h1>
+          <p>Terça-feira, 15 de dezembro de 2026, das 19h às 20h.</p>
+          <p>Hospital Pequeno Príncipe. Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR.</p>
+          <p>Público: Venha cantar você também.</p>
+          <p>6ª edição da Cantata de Natal no Hospital Pequeno Príncipe, de Mãos que Ajudam — Multiestacas Curitiba.</p>
+          <p>O que doar: giz de cera, caderno de pintura e fraldas descartáveis de todos os tamanhos.</p>
+        </article>
       </noscript>
       <article id="atividade" class="painel-atividade" hidden>
         <p><a class="voltar" href="agenda.html">Voltar à agenda</a></p>
@@ -111,6 +120,6 @@
   <script src="scripts/atividade.js"></script>
   <script src="scripts/revelar.js"></script>
   <script src="scripts/cookies.js"></script>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 </body>
 </html>

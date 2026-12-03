@@ -8,6 +8,7 @@
   if (!carrossel || !lista) return;
 
   function mostrarVazio() {
+    parar();
     carrossel.hidden = true;
     if (vazio) vazio.hidden = false;
   }
@@ -91,11 +92,15 @@
       ponto.className = "carrossel-ponto";
       ponto.setAttribute("role", "tab");
       ponto.setAttribute("aria-label", "Notícia " + (indice + 1) + " de " + validos.length);
-      ponto.addEventListener("click", function () { mostrar(indice); });
+      ponto.addEventListener("click", function () {
+        mostrar(indice);
+        iniciar();
+      });
       pontos.appendChild(ponto);
     });
     carrossel.hidden = false;
     mostrar(0);
+    iniciar();
   }
 
   var pagina = 0;
@@ -136,35 +141,108 @@
         ? (inicio + 1) + " de " + total
         : (inicio + 1) + "–" + fim + " de " + total;
     }
-    anterior.disabled = inicio === 0;
-    proximo.disabled = fim === total;
+    var umaPagina = limiteInicio() === 0;
+    anterior.disabled = umaPagina;
+    proximo.disabled = umaPagina;
   }
 
-  anterior.addEventListener("click", function () { mostrar(pagina - porPagina()); });
-  proximo.addEventListener("click", function () { mostrar(pagina + porPagina()); });
+  function avancar(direcao) {
+    var maximo = limiteInicio();
+    if (!maximo) return;
+    var salto = porPagina();
+    var destino;
+    if (direcao > 0) {
+      if (pagina >= maximo) destino = 0;
+      else destino = Math.min(maximo, pagina + salto);
+    } else if (pagina <= 0) {
+      destino = maximo;
+    } else {
+      destino = Math.max(0, pagina - salto);
+    }
+    mostrar(destino);
+    iniciar();
+  }
+
+  var timer = 0;
+  var pausas = { ponteiro: false, toque: false, foco: false, oculto: false };
+
+  function parar() {
+    if (!timer) return;
+    window.clearInterval(timer);
+    timer = 0;
+  }
+
+  function deveRodar() {
+    return limiteInicio() > 0 && !pausas.ponteiro && !pausas.toque && !pausas.foco && !pausas.oculto && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function iniciar() {
+    parar();
+    if (!deveRodar()) return;
+    timer = window.setInterval(function () { avancar(1); }, 6000);
+  }
+
+  anterior.addEventListener("click", function () { avancar(-1); });
+  proximo.addEventListener("click", function () { avancar(1); });
   carrossel.addEventListener("keydown", function (evento) {
     if (evento.key === "ArrowLeft") {
       evento.preventDefault();
-      mostrar(pagina - porPagina());
+      avancar(-1);
     }
     if (evento.key === "ArrowRight") {
       evento.preventDefault();
-      mostrar(pagina + porPagina());
+      avancar(1);
     }
   });
   var toqueX = 0;
   lista.addEventListener("touchstart", function (evento) {
     toqueX = evento.changedTouches[0].clientX;
+    pausas.toque = true;
+    parar();
   }, { passive: true });
   lista.addEventListener("touchend", function (evento) {
     var delta = evento.changedTouches[0].clientX - toqueX;
-    if (Math.abs(delta) < 40) return;
-    mostrar(pagina + (delta < 0 ? porPagina() : -porPagina()));
+    pausas.toque = false;
+    if (Math.abs(delta) >= 40) avancar(delta < 0 ? 1 : -1);
+    else iniciar();
+  }, { passive: true });
+  lista.addEventListener("touchcancel", function () {
+    pausas.toque = false;
+    iniciar();
+  }, { passive: true });
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    carrossel.addEventListener("mouseenter", function () {
+      pausas.ponteiro = true;
+      parar();
+    });
+    carrossel.addEventListener("mouseleave", function () {
+      pausas.ponteiro = false;
+      iniciar();
+    });
+  }
+  carrossel.addEventListener("focusin", function () {
+    pausas.foco = true;
+    parar();
   });
-  window.addEventListener("resize", function () { mostrar(pagina); });
-  ["(min-width: 700px)", "(min-width: 1000px)"].forEach(function (consulta) {
+  carrossel.addEventListener("focusout", function (evento) {
+    if (carrossel.contains(evento.relatedTarget)) return;
+    pausas.foco = false;
+    iniciar();
+  });
+  document.addEventListener("visibilitychange", function () {
+    pausas.oculto = document.hidden;
+    iniciar();
+  });
+  window.addEventListener("resize", function () {
+    mostrar(pagina);
+    iniciar();
+  });
+  ["(min-width: 700px)", "(min-width: 1000px)", "(prefers-reduced-motion: reduce)"].forEach(function (consulta) {
     var media = window.matchMedia(consulta);
-    var atualizar = function () { mostrar(pagina); };
+    var atualizar = function () {
+      mostrar(pagina);
+      iniciar();
+    };
     if (media.addEventListener) media.addEventListener("change", atualizar);
     else if (media.addListener) media.addListener(atualizar);
   });

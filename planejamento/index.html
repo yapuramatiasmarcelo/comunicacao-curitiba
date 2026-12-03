@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planejamento — Comunicação Curitiba</title>
+  <meta name="description" content="Documento de planejamento do site Comunicação Curitiba, descrevendo as páginas, o conteúdo e os wireframes existentes.">
+  <link rel="stylesheet" href="planejamento.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo" class="documento">
+    <header class="capa">
+      <p class="olho">Documento de planejamento · BYU–Idaho · 2 de dezembro de 2026</p>
+      <h1>Comunicação Curitiba</h1>
+      <p>Planejamento do site público das estacas do Conselho Curitiba. Este arquivo descreve o que está implementado no projeto. Ele não entra no menu do site.</p>
+      <p>Domínio previsto: <a href="https://comunicacaocuritiba.com.br">https://comunicacaocuritiba.com.br</a>. Na verificação desta data, o nome não tinha registro DNS A ou AAAA e a página não abriu.</p>
+    </header>
+
+    <nav class="indice" aria-label="Índice">
+      <ol>
+        <li><a href="#nome">Nome do site</a></li>
+        <li><a href="#proposito">Propósito</a></li>
+        <li><a href="#publico">Público-alvo</a></li>
+        <li><a href="#cenarios">Cenários</a></li>
+        <li><a href="#mapa">Mapa do site</a></li>
+        <li><a href="#conteudo">Conteúdo e hierarquia</a></li>
+        <li><a href="#identidade">Identidade visual</a></li>
+        <li><a href="#wireframes">Wireframes</a></li>
+        <li><a href="#comportamento">Comportamento e navegação</a></li>
+        <li><a href="#acesso">Acessibilidade e desempenho</a></li>
+        <li><a href="#publicacao">Publicação e manutenção</a></li>
+        <li><a href="#propostas">Propostas separadas do que existe</a></li>
+      </ol>
+    </nav>
+
+    <section id="nome">
+      <h2>1. Nome do site</h2>
+      <p><strong>Comunicação Curitiba</strong> é o nome que aparece no título de cada página, na marca do cabeçalho e no rodapé. Ele identifica a comunicação oficial das estacas do Conselho Curitiba, em Curitiba, Paraná. O público reconhece o conselho da região, não uma estaca isolada. A única organização cadastrada em <code>dados/estacas.js</code> é “Mãos que Ajudam — Multiestacas Curitiba”.</p>
+    </section>
+
+    <section id="proposito">
+      <h2>2. Propósito</h2>
+      <p>O texto da página Sobre define a função do site: reunir a programação e os relatos das atividades para que membros e visitantes saibam o que vai acontecer, quando, onde, para quem e como participar.</p>
+      <p>Hoje isso se cumpre com a Cantata de Natal no Hospital Pequeno Príncipe, com os comunicados da Sala de Imprensa da Igreja e com o link para o mapa oficial de capelas. Não há formulário de contato, área de login nem lista de capelas própria.</p>
+    </section>
+
+    <section id="publico">
+      <h2>3. Público-alvo</h2>
+      <p>O conteúdo real atende estes grupos:</p>
+      <ul>
+        <li>Membros das estacas do Conselho Curitiba que precisam da data, do horário, do endereço e do público da cantata.</li>
+        <li>Quem vai cantar e precisa do cartaz com o QR das músicas, e quem vai doar giz de cera, caderno de pintura ou fraldas.</li>
+        <li>Visitantes que procuram uma capela e o horário das reuniões no mapa oficial da Igreja.</li>
+        <li>Leitores dos comunicados da Sala de Imprensa em português.</li>
+        <li>Pessoas surdas que usam o VLibras, presente em todas as páginas.</li>
+      </ul>
+    </section>
+
+    <section id="cenarios">
+      <h2>4. Cenários</h2>
+      <p>Perguntas que o visitante resolve com o que o site mostra hoje:</p>
+      <ol>
+        <li>Quando e onde é a Cantata de Natal no Hospital Pequeno Príncipe?</li>
+        <li>O que posso doar nessa cantata?</li>
+        <li>Onde vejo o QR para baixar as músicas?</li>
+        <li>Quais são os comunicados mais recentes da Sala de Imprensa e onde leio a matéria completa?</li>
+        <li>Como acho uma capela e o horário das reuniões?</li>
+        <li>Quem publica este site e onde acompanho os avisos do dia a dia?</li>
+      </ol>
+    </section>
+
+    <section id="mapa">
+      <h2>5. Mapa do site</h2>
+      <div class="mapa">
+        <article>
+          <h3>Início — index.html</h3>
+          <p>Vídeo de Natal e “Saiba mais” abrem o site oficial de Natal. “Ver agenda” vai para a agenda. “Ver todos os comunicados” e cada “Ler na Sala de Imprensa” abrem a Sala de Imprensa. “Buscar capela” abre o mapa oficial. “Todas as notícias” vai para Notícias, mas a seção local fica oculta enquanto não há notícias locais.</p>
+        </article>
+        <article>
+          <h3>Agenda — agenda.html</h3>
+          <p>Lista a cantata. “Ver detalhes” abre <code>atividade.html?id=cantata-de-natal-pequeno-principe</code>. Não há filtros na página.</p>
+        </article>
+        <article>
+          <h3>Detalhes da atividade — atividade.html</h3>
+          <p>“Voltar à agenda” retorna para agenda.html. “Ver no mapa” abre a busca do endereço no Google Maps. Sem o parâmetro <code>id</code> correto, a página mostra “Atividade não encontrada” e o mesmo retorno.</p>
+        </article>
+        <article>
+          <h3>Notícias — noticias.html</h3>
+          <p>Lista os comunicados oficiais. Cada item sai do site em “Ler na Sala de Imprensa”. O link “Ver todos os comunicados” abre a listagem da Sala de Imprensa.</p>
+        </article>
+        <article>
+          <h3>Sobre — sobre.html</h3>
+          <p>Explica o site, aponta o Instagram <code>@comunicacaocuritibaoficial</code>, o site oficial da Igreja e o botão “Ver agenda”.</p>
+        </article>
+      </div>
+      <p>O cabeçalho e o rodapé de todas as páginas ligam Início, Agenda, Notícias e Sobre. O rodapé também liga a Igreja, o mapa de capelas, o Instagram e o crédito “Desenvolvido por” para https://vamelun.com/.</p>
+    </section>
+
+    <section id="conteudo">
+      <h2>6. Conteúdo e hierarquia</h2>
+      <table>
+        <thead>
+          <tr><th>Página</th><th>Arquivo</th><th>H1 visível</th><th>Objetivo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Início</td><td>index.html</td><td>Comemore conosco o nascimento de Jesus Cristo neste Natal</td><td>Abrir o Natal, a cantata, as notícias da Igreja e os caminhos para a agenda e as capelas.</td></tr>
+          <tr><td>Agenda</td><td>agenda.html</td><td>Agenda</td><td>Mostrar data, horário e endereço das atividades oficiais.</td></tr>
+          <tr><td>Notícias</td><td>noticias.html</td><td>Notícias</td><td>Listar os comunicados oficiais da Sala de Imprensa.</td></tr>
+          <tr><td>Sobre</td><td>sobre.html</td><td>Sobre a Comunicação Curitiba</td><td>Dizer o que o site é e onde acompanhar.</td></tr>
+          <tr><td>Detalhes da atividade</td><td>atividade.html?id=cantata-de-natal-pequeno-principe</td><td>Cantata de Natal no Hospital Pequeno Príncipe, preenchido pelo script</td><td>Dar os dados para participar da atividade.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Início</h3>
+      <p>Ordem real, de cima para baixo:</p>
+      <ol>
+        <li>Cabeçalho com a marca e o menu Início, Agenda, Notícias, Sobre.</li>
+        <li>Vídeo “O Menino Jesus”, incorporado da Brightcove. Em seguida o H1 do Natal e o botão “Saiba mais”, que abre https://www.churchofjesuschrist.org/welcome/christmas?lang=por.</li>
+        <li>H2 “Cantata de Natal no Hospital Pequeno Príncipe”. Resumo: “6ª edição · Mãos que Ajudam — Multiestacas Curitiba”. Três imagens com legendas Convite, O que doar e Baixe as músicas.</li>
+        <li>H2 “Últimas notícias da Igreja”. Carrossel com setas, contador, botão Pausar e pontos no desktop. Cada card tem imagem, data, H3 com o título e “Ler na Sala de Imprensa”. Os três primeiros títulos do arquivo, atualizado em 2 de dezembro de 2026, são: “A campanha Seja a Luz do Mundo de 2026 celebra uma década compartilhando a luz de Cristo” (30 de novembro de 2026), “O presidente e a irmã Oaks fazem um convite de Natal para que busquemos paz por meio de Jesus Cristo” (29 de novembro de 2026) e “Senado argentino homenageia a Igreja por impacto humanitário” (25 de novembro de 2026). O gerador guarda no máximo 25 itens. Estado vazio, se a lista falhar: “Não há comunicados disponíveis neste momento.” Link “Ver todos os comunicados”.</li>
+        <li>Parágrafo de identidade e H2 “Atividades das estacas do Conselho Curitiba”. Texto: “Confira a data, o horário, o local e o público de cada atividade, e saiba como participar.” Botão “Ver agenda”.</li>
+        <li>H2 “Encontrar uma capela”. Texto: “Use o mapa oficial da Igreja para ver o endereço e o horário das reuniões.” Botão “Buscar capela” para https://maps.churchofjesuschrist.org/.</li>
+        <li>H2 “Notícias recentes” e o link “Todas as notícias”. A seção existe no HTML, mas <code>scripts/inicio.js</code> a oculta porque <code>dados/noticias.js</code> está vazio. O estado vazio previsto é “Nenhuma notícia publicada.”</li>
+        <li>Rodapé em três colunas e a linha “Desenvolvido por Vamelun”.</li>
+      </ol>
+      <p>Há um único H1. Os blocos seguintes são H2. Os títulos dos cards da Igreja, no carrossel, são H3. A hierarquia da página inicial está em ordem.</p>
+      <p>Cada HTML também inclui um SVG de wireframe com 1 pixel, escondido visualmente. Ele não é uma seção que o visitante lê. Serve de marcação técnica da página.</p>
+
+      <h3>Agenda</h3>
+      <p>H1 “Agenda”. Introdução: “A data, o horário e o endereço das atividades oficiais.” Sem filtros. O script monta um card com a data 15, dez e 2026, o rótulo Cultural, o H2 da cantata, a data completa com horário “19h às 20h”, o local Hospital Pequeno Príncipe, o endereço “Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR”, a estaca “Mãos que Ajudam — Multiestacas Curitiba”, o público “Venha cantar você também” e o botão “Ver detalhes”. Se a lista ficasse vazia, o texto seria “Nenhuma atividade na agenda.” Sem JavaScript, o mesmo fato aparece no <code>noscript</code>, com H2 e o link de detalhes.</p>
+
+      <h3>Notícias</h3>
+      <p>H1 “Notícias”. Introdução: “Comunicados oficiais da Sala de Imprensa de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.” A lista junta as notícias locais, hoje nenhuma, e os comunicados oficiais. Cada card oficial tem foto, data, H2 e “Ler na Sala de Imprensa”. A foto da listagem usa a proporção original. Estado vazio: “Nenhuma notícia publicada.” Sem JavaScript, o aviso diz que os comunicados também estão na Sala de Imprensa, no link abaixo, que continua visível.</p>
+
+      <h3>Sobre</h3>
+      <p>H1 “Sobre a Comunicação Curitiba”. Dois parágrafos explicam o papel oficial e a função do site. H2 “Como acompanhar”. O parágrafo aponta o Instagram e o site oficial da Igreja. Botão “Ver agenda”. Não há H3.</p>
+
+      <h3>Detalhes da atividade</h3>
+      <p>Com o id da cantata, o script mostra “Voltar à agenda”, o rótulo Cultural, o H1 com o nome da cantata, o H2 “Quando e onde” e a ficha Data, Horário, Local, Endereço, Estaca e Público. O H2 “Sobre a atividade” recebe três parágrafos: a 6ª edição, o que doar e a orientação para usar o QR do cartaz. As três imagens da cantata aparecem com as mesmas legendas. O botão “Ver no mapa” abre a busca do endereço. O campo de inscrição está vazio, então não há botão de inscrição.</p>
+      <p>Problema registrado, sem alteração da página: o HTML traz dois H1, o título da atividade e “Atividade não encontrada”. Só um fica visível por vez, porque o outro bloco usa o atributo <code>hidden</code>. Antes do script, o título da aba é “Atividade — Comunicação Curitiba”; o script troca esse título quando encontra a atividade. Sem id válido, o H1 visível é “Atividade não encontrada”, com o texto “Não encontramos uma atividade com esse identificador. O link pode estar incompleto ou a atividade saiu da agenda.” e o botão “Voltar à agenda”.</p>
+      <div class="proposta">
+        <h3>Recomendação, ainda não aplicada</h3>
+        <p>Deixar um único H1 no HTML da atividade e publicar o título específico da cantata também na aba do navegador, para quem abre a página sem esperar o script.</p>
+      </div>
+    </section>
+
+    <section id="identidade">
+      <h2>7. Identidade visual</h2>
+      <p>As cores e as fontes abaixo foram lidas de <code>estilos/site.css</code> e dos links de fonte das páginas. Não há uma identidade nova neste documento.</p>
+      <table>
+        <thead>
+          <tr><th>Cor</th><th>HEX</th><th>Função</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="amostra" style="background:#182B3C"></span>Marinho</td><td>#182B3C</td><td>Cabeçalho, rodapé, texto principal, títulos e bloco da data no card.</td></tr>
+          <tr><td><span class="amostra" style="background:#FAF7F2"></span>Fundo</td><td>#FAF7F2</td><td>Fundo da página e texto claro sobre o marinho.</td></tr>
+          <tr><td><span class="amostra" style="background:#17617A"></span>Petróleo</td><td>#17617A</td><td>Links, botão principal, foco e ponto ativo do carrossel.</td></tr>
+          <tr><td><span class="amostra" style="background:#135064"></span>Petróleo escuro</td><td>#135064</td><td>Hover de link e de botão.</td></tr>
+          <tr><td><span class="amostra" style="background:#FFFFFF"></span>Branco</td><td>#FFFFFF</td><td>Cards, botão secundário e texto do botão principal.</td></tr>
+          <tr><td><span class="amostra" style="background:#435767"></span>Texto secundário</td><td>#435767</td><td>Datas, introdução e rótulos da ficha.</td></tr>
+          <tr><td><span class="amostra" style="background:#D8E1E6"></span>Linha</td><td>#D8E1E6</td><td>Bordas de card, seções e divisões da ficha.</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr><th>Fonte</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lora, pesos 400 e 700. Reserva: Palatino e Georgia.</td><td>Títulos. O H1 do Natal usa peso 400. Os demais títulos usam peso 700. A página inicial carrega 400 e 700. As outras páginas carregam só o 700.</td></tr>
+          <tr><td>Source Sans 3, pesos 400 e 600. Reserva: Segoe UI e Arial.</td><td>Texto, menus e botões. O corpo usa 1,0625 rem e entrelinha 1,5.</td></tr>
+        </tbody>
+      </table>
+      <p>O botão principal tem fundo petróleo, texto branco, cantos de 8 px e altura mínima de 44 px. O botão secundário inverte as cores. O card tem fundo branco, borda de 1 px, cantos de 12 px. O miolo da página usa <code>min(100% − 2rem, 68rem)</code>. A leitura de Sobre, Notícias e da atividade fica em no máximo 42 rem. O carrossel chega a 1100 px.</p>
+      <p>Adaptação já existente:</p>
+      <ul>
+        <li>Até 639 px: a marca ocupa a linha inteira, o menu divide a largura e vários botões ficam em 100%.</li>
+        <li>A partir de 640 px: mais respiro no topo e o banner de Natal encosta nas laterais.</li>
+        <li>Até 699 px: o carrossel mostra 1 card e esconde os pontos. O contador e as setas permanecem.</li>
+        <li>De 700 px a 999 px: galeria e carrossel em 2 colunas. O vídeo passa a ter altura limitada.</li>
+        <li>A partir de 720 px: rodapé em 3 colunas, painel de capelas lado a lado e card da agenda em data, texto e ação.</li>
+        <li>A partir de 1000 px: galeria e carrossel em 3 colunas.</li>
+        <li>Até 380 px: os rótulos da ficha da atividade passam para uma coluna.</li>
+      </ul>
+    </section>
+
+    <section id="wireframes">
+      <h2>8. Wireframes</h2>
+      <p>Os quadros abaixo são a estrutura real, em cinza, com o texto que o visitante lê. A etiqueta tracejada, como H1 ou a nota de anotação, pertence a este documento e não aparece no site. O quadro de celular tem 390 px. O de desktop tem 1366 px e rola para o lado se a janela for menor. No PDF, use paisagem ou reduza a escala para o quadro de desktop.</p>
+
+      <h3>Início</h3>
+      <p class="wf-legenda">Celular, 390 px. Um card de notícia por vez. Os pontos do carrossel não aparecem.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe celular da página inicial">
+          <header class="wf-topo">
+            <div class="wf-marca">Comunicação Curitiba</div>
+            <nav class="wf-menu" aria-label="Menu representado">
+              <span aria-current="page">Início</span><span>Agenda</span><span>Notícias</span><span>Sobre</span>
+            </nav>
+          </header>
+          <p class="anotacao">Anotação: o link “Pular para o conteúdo” só aparece no foco. O ícone da marca não tem texto alternativo porque o nome já está ao lado.</p>
+          <div class="lugar-video">Vídeo: “O Menino Jesus”, player Brightcove, largura total, proporção 16:9.</div>
+          <div class="wf-miolo">
+            <h2 class="h1-visita"><span class="nivel">H1</span>Comemore conosco o nascimento de Jesus Cristo neste Natal</h2>
+            <p class="centro"><span class="botao-wf">Saiba mais</span></p>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Cantata de Natal no Hospital Pequeno Príncipe</h3>
+              <p class="visita">6ª edição · Mãos que Ajudam — Multiestacas Curitiba</p>
+              <div class="lugar-img">Imagem 4:5 — Convite da 6ª edição, 15 de dezembro de 2026, 19h às 20h, Rua Desembargador Motta, 1070.</div>
+              <p class="meta">Convite</p>
+              <div class="lugar-img">Imagem 4:5 — O que doar: giz de cera, caderno de pintura e fraldas.</div>
+              <p class="meta">O que doar</p>
+              <div class="lugar-img">Imagem 4:5 — Cartaz com o QR para baixar as músicas. Não há link de download além do QR.</div>
+              <p class="meta">Baixe as músicas</p>
+            </section>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Últimas notícias da Igreja</h3>
+              <div class="carrossel">
+                <div class="seta" aria-hidden="true">‹</div>
+                <article class="card">
+                  <div class="lugar-img">Foto do comunicado, recorte 16:9, altura máxima 180 px.</div>
+                  <p class="meta">30 de novembro de 2026</p>
+                  <h4 class="h3-visita"><span class="nivel">H3</span>A campanha Seja a Luz do Mundo de 2026 celebra uma década compartilhando a luz de Cristo</h4>
+                  <p class="visita">Ler na Sala de Imprensa</p>
+                </article>
+                <div class="seta" aria-hidden="true">›</div>
+              </div>
+              <p class="centro meta">1 de 25</p>
+              <p class="centro"><span class="botao-wf">Pausar</span></p>
+              <p class="anotacao">Anotação: no celular os pontos ficam ocultos. A troca segue sozinha a cada 6 segundos, volta ao início e pausa com este botão, com o mouse, o toque ou o foco.</p>
+              <p class="visita">Ver todos os comunicados</p>
+            </section>
+            <section class="secao-wf">
+              <p class="visita">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+              <h3 class="h2-visita"><span class="nivel">H2</span>Atividades das estacas do Conselho Curitiba</h3>
+              <p class="visita">Confira a data, o horário, o local e o público de cada atividade, e saiba como participar.</p>
+              <span class="botao-wf">Ver agenda</span>
+            </section>
+            <section class="secao-wf painel">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Encontrar uma capela</h3>
+              <p class="visita">Use o mapa oficial da Igreja para ver o endereço e o horário das reuniões.</p>
+              <span class="botao-wf">Buscar capela</span>
+            </section>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Notícias recentes</h3>
+              <p class="visita">Todas as notícias</p>
+              <p class="anotacao">Anotação: esta seção está no HTML, mas o script a esconde enquanto dados/noticias.js está vazio. O visitante não a vê hoje. O estado vazio seria “Nenhuma notícia publicada.”</p>
+            </section>
+            <div class="cookies">
+              <strong>Cookies</strong>
+              <span>Guardamos um cookie neste navegador apenas para lembrar se você aceita ou recusa este aviso. O vídeo e o VLibras vêm de serviços externos.</span>
+              <span class="botao-wf">Aceitar</span>
+              <span class="botao-wf">Recusar</span>
+            </div>
+            <p class="anotacao">Anotação: o aviso fica fixo embaixo até a escolha e vale para todas as páginas. O botão do VLibras entra depois, no canto, pelo script do governo.</p>
+          </div>
+          <footer class="wf-rodape">
+            <div>
+              <p><strong>Comunicação Curitiba</strong></p>
+              <p>Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            </div>
+            <div>
+              <p><strong>Links rápidos</strong></p>
+              <ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul>
+            </div>
+            <div>
+              <p><strong>Links úteis</strong></p>
+              <ul><li>A Igreja de Jesus Cristo dos Santos dos Últimos Dias</li><li>Buscar uma capela</li><li>Instagram</li></ul>
+            </div>
+            <p class="credito">Desenvolvido por Vamelun</p>
+          </footer>
+        </article>
+      </div>
+
+      <p class="wf-legenda">Desktop, 1366 px. Vídeo com altura limitada, três cartazes e três notícias na mesma linha.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-desk" aria-label="Wireframe desktop da página inicial">
+          <header class="wf-topo">
+            <div class="wf-marca">Comunicação Curitiba</div>
+            <nav class="wf-menu"><span aria-current="page">Início</span><span>Agenda</span><span>Notícias</span><span>Sobre</span></nav>
+          </header>
+          <div class="lugar-video">Vídeo: “O Menino Jesus”, largura da janela, altura limitada para o título continuar visível.</div>
+          <div class="wf-miolo">
+            <h2 class="h1-visita"><span class="nivel">H1</span>Comemore conosco o nascimento de Jesus Cristo neste Natal</h2>
+            <p class="centro"><span class="botao-wf">Saiba mais</span></p>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Cantata de Natal no Hospital Pequeno Príncipe</h3>
+              <p class="visita">6ª edição · Mãos que Ajudam — Multiestacas Curitiba</p>
+              <div class="grade-3">
+                <figure class="card"><div class="lugar-img">Convite, 4:5</div><figcaption>Convite</figcaption></figure>
+                <figure class="card"><div class="lugar-img">O que doar, 4:5</div><figcaption>O que doar</figcaption></figure>
+                <figure class="card"><div class="lugar-img">QR das músicas, 4:5</div><figcaption>Baixe as músicas</figcaption></figure>
+              </div>
+            </section>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Últimas notícias da Igreja</h3>
+              <div class="carrossel">
+                <div class="seta">‹</div>
+                <div class="grade-3">
+                  <article class="card"><div class="lugar-img">Foto 16:9</div><p class="meta">30 de novembro de 2026</p><h4 class="h3-visita"><span class="nivel">H3</span>A campanha Seja a Luz do Mundo de 2026 celebra uma década compartilhando a luz de Cristo</h4><p>Ler na Sala de Imprensa</p></article>
+                  <article class="card"><div class="lugar-img">Foto 16:9</div><p class="meta">29 de novembro de 2026</p><h4 class="h3-visita"><span class="nivel">H3</span>O presidente e a irmã Oaks fazem um convite de Natal para que busquemos paz por meio de Jesus Cristo</h4><p>Ler na Sala de Imprensa</p></article>
+                  <article class="card"><div class="lugar-img">Foto 16:9</div><p class="meta">25 de novembro de 2026</p><h4 class="h3-visita"><span class="nivel">H3</span>Senado argentino homenageia a Igreja por impacto humanitário</h4><p>Ler na Sala de Imprensa</p></article>
+                </div>
+                <div class="seta">›</div>
+              </div>
+              <p class="centro meta">1–3 de 25</p>
+              <p class="centro"><span class="botao-wf">Pausar</span></p>
+              <p class="anotacao">Anotação: os pontos de navegação ficam nesta linha, só a partir de 700 px. A lista continua até o limite de 25 comunicados.</p>
+              <p class="visita">Ver todos os comunicados</p>
+            </section>
+            <section class="secao-wf">
+              <p class="visita">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+              <h3 class="h2-visita"><span class="nivel">H2</span>Atividades das estacas do Conselho Curitiba</h3>
+              <p class="visita">Confira a data, o horário, o local e o público de cada atividade, e saiba como participar.</p>
+              <span class="botao-wf">Ver agenda</span>
+            </section>
+            <section class="secao-wf painel">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Encontrar uma capela</h3>
+              <p class="visita">Use o mapa oficial da Igreja para ver o endereço e o horário das reuniões.</p>
+              <span class="botao-wf">Buscar capela</span>
+            </section>
+            <section class="secao-wf">
+              <h3 class="h2-visita"><span class="nivel">H2</span>Notícias recentes <span class="anotacao">oculta hoje</span></h3>
+              <p class="visita">Todas as notícias</p>
+              <p class="visita">Nenhuma notícia publicada.</p>
+            </section>
+          </div>
+          <footer class="wf-rodape">
+            <div><p><strong>Comunicação Curitiba</strong></p><p>Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p></div>
+            <div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div>
+            <div><p><strong>Links úteis</strong></p><ul><li>A Igreja de Jesus Cristo dos Santos dos Últimos Dias</li><li>Buscar uma capela</li><li>Instagram</li></ul></div>
+            <p class="credito">Desenvolvido por Vamelun</p>
+          </footer>
+        </article>
+      </div>
+
+      <h3>Agenda</h3>
+      <p class="wf-legenda">Celular, 390 px. O card empilha data, texto e botão. Não há filtros.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe celular da agenda">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span aria-current="page">Agenda</span><span>Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Agenda</h2>
+            <p class="visita">A data, o horário e o endereço das atividades oficiais.</p>
+            <article class="card">
+              <div class="data-bloco">15<br>dez<br>2026</div>
+              <p class="meta">Cultural</p>
+              <h3 class="h2-visita"><span class="nivel">H2</span>Cantata de Natal no Hospital Pequeno Príncipe</h3>
+              <p class="visita">Data: terça-feira, 15 de dezembro de 2026, das 19h às 20h</p>
+              <p class="visita">Local <strong>Hospital Pequeno Príncipe</strong></p>
+              <p class="visita">Endereço <strong>Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR</strong></p>
+              <p class="visita">Estaca: Mãos que Ajudam — Multiestacas Curitiba</p>
+              <p class="visita">Público: Venha cantar você também</p>
+              <span class="botao-wf">Ver detalhes</span>
+            </article>
+            <p class="anotacao">Anotação: só existe uma atividade. Não há segunda linha para continuar. O estado vazio seria “Nenhuma atividade na agenda.”</p>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Comunicação Curitiba</strong></p></div><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+      <p class="wf-legenda">Desktop, 1366 px. A partir de 720 px a data, o texto e o botão ficam na mesma linha.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-desk" aria-label="Wireframe desktop da agenda">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span aria-current="page">Agenda</span><span>Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Agenda</h2>
+            <p class="visita">A data, o horário e o endereço das atividades oficiais.</p>
+            <article class="card linha-atividade">
+              <div class="data-bloco">15<br>dez<br>2026</div>
+              <div>
+                <p class="meta">Cultural</p>
+                <h3 class="h2-visita"><span class="nivel">H2</span>Cantata de Natal no Hospital Pequeno Príncipe</h3>
+                <p class="visita">Data: terça-feira, 15 de dezembro de 2026, das 19h às 20h</p>
+                <p class="visita">Local Hospital Pequeno Príncipe · Endereço Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR</p>
+                <p class="visita">Estaca: Mãos que Ajudam — Multiestacas Curitiba · Público: Venha cantar você também</p>
+              </div>
+              <span class="botao-wf">Ver detalhes</span>
+            </article>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Comunicação Curitiba</strong></p><p>Comunicação oficial das estacas do Conselho Curitiba.</p></div><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+
+      <h3>Notícias</h3>
+      <p class="wf-legenda">Celular, 390 px. A foto da listagem fica inteira, sem o recorte do carrossel.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe celular de notícias">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span aria-current="page">Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Notícias</h2>
+            <p class="visita">Comunicados oficiais da Sala de Imprensa de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <article class="card"><div class="lugar-img">Foto inteira do comunicado Seja a Luz do Mundo.</div><p class="meta">30 de novembro de 2026</p><h3 class="h2-visita"><span class="nivel">H2</span>A campanha Seja a Luz do Mundo de 2026 celebra uma década compartilhando a luz de Cristo</h3><p>Ler na Sala de Imprensa</p></article>
+            <article class="card"><div class="lugar-img">Foto inteira do convite de Natal do presidente Oaks.</div><p class="meta">29 de novembro de 2026</p><h3 class="h2-visita"><span class="nivel">H2</span>O presidente e a irmã Oaks fazem um convite de Natal para que busquemos paz por meio de Jesus Cristo</h3><p>Ler na Sala de Imprensa</p></article>
+            <p class="anotacao">Anotação: a lista continua no mesmo formato até o limite de 25 comunicados. Notícias locais, se existirem em dados/noticias.js, entram antes, com data, título e resumo, sem link.</p>
+            <p class="visita">Ver todos os comunicados</p>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun · Comunicação Curitiba</p></footer>
+        </article>
+      </div>
+      <p class="wf-legenda">Desktop, 1366 px. A coluna de leitura fica em até 42 rem, alinhada à esquerda do miolo.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-desk" aria-label="Wireframe desktop de notícias">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span aria-current="page">Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo wf-estreito">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Notícias</h2>
+            <p class="visita">Comunicados oficiais da Sala de Imprensa de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <article class="card"><div class="lugar-img">Foto na proporção original</div><p class="meta">30 de novembro de 2026</p><h3 class="h2-visita"><span class="nivel">H2</span>A campanha Seja a Luz do Mundo de 2026 celebra uma década compartilhando a luz de Cristo</h3><p>Ler na Sala de Imprensa</p></article>
+            <article class="card"><div class="lugar-img">Foto na proporção original</div><p class="meta">29 de novembro de 2026</p><h3 class="h2-visita"><span class="nivel">H2</span>O presidente e a irmã Oaks fazem um convite de Natal para que busquemos paz por meio de Jesus Cristo</h3><p>Ler na Sala de Imprensa</p></article>
+            <article class="card"><div class="lugar-img">Foto na proporção original</div><p class="meta">25 de novembro de 2026</p><h3 class="h2-visita"><span class="nivel">H2</span>Senado argentino homenageia a Igreja por impacto humanitário</h3><p>Ler na Sala de Imprensa</p></article>
+            <p class="anotacao">Anotação: os comunicados seguintes repetem o mesmo card. O estado vazio da página é “Nenhuma notícia publicada.”</p>
+            <p class="visita">Ver todos os comunicados</p>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Comunicação Curitiba</strong></p></div><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+
+      <h3>Sobre</h3>
+      <p class="wf-legenda">Celular, 390 px.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe celular de sobre">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span>Notícias</span><span aria-current="page">Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Sobre a Comunicação Curitiba</h2>
+            <p class="visita">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <p class="visita">Este site reúne a programação e os relatos das atividades para que membros e visitantes saibam o que vai acontecer, quando, onde, para quem e como participar.</p>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Como acompanhar</h3>
+            <p class="visita">Os avisos do dia a dia também ficam no Instagram.</p>
+            <p class="visita">O site oficial da Igreja está em A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <span class="botao-wf">Ver agenda</span>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+      <p class="wf-legenda">Desktop, 1366 px. Coluna estreita, à esquerda do miolo central.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-desk" aria-label="Wireframe desktop de sobre">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span>Notícias</span><span aria-current="page">Sobre</span></nav></header>
+          <div class="wf-miolo wf-estreito">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Sobre a Comunicação Curitiba</h2>
+            <p class="visita">Comunicação oficial das estacas do Conselho Curitiba de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <p class="visita">Este site reúne a programação e os relatos das atividades para que membros e visitantes saibam o que vai acontecer, quando, onde, para quem e como participar.</p>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Como acompanhar</h3>
+            <p class="visita">Os avisos do dia a dia também ficam no Instagram.</p>
+            <p class="visita">O site oficial da Igreja está em A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <span class="botao-wf">Ver agenda</span>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Comunicação Curitiba</strong></p></div><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+
+      <h3>Detalhes da atividade</h3>
+      <p class="wf-legenda">Celular, 390 px, com o id da cantata. As imagens ficam uma abaixo da outra.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe celular dos detalhes">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span>Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <p class="visita">Voltar à agenda</p>
+            <p class="meta">Cultural</p>
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Cantata de Natal no Hospital Pequeno Príncipe</h2>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Quando e onde</h3>
+            <div class="ficha-wf"><span>Data</span><strong>terça-feira, 15 de dezembro de 2026</strong></div>
+            <div class="ficha-wf"><span>Horário</span><strong>19h às 20h</strong></div>
+            <div class="ficha-wf"><span>Local</span><strong>Hospital Pequeno Príncipe</strong></div>
+            <div class="ficha-wf"><span>Endereço</span><strong>Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR</strong></div>
+            <div class="ficha-wf"><span>Estaca</span><strong>Mãos que Ajudam — Multiestacas Curitiba</strong></div>
+            <div class="ficha-wf"><span>Público</span><strong>Venha cantar você também</strong></div>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Sobre a atividade</h3>
+            <p class="visita">6ª edição da Cantata de Natal no Hospital Pequeno Príncipe, de Mãos que Ajudam — Multiestacas Curitiba, de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.</p>
+            <p class="visita">O que doar: giz de cera, caderno de pintura e fraldas descartáveis de todos os tamanhos.</p>
+            <p class="visita">Para cantar, acesse o QR code do cartaz e baixe as músicas da cantata.</p>
+            <div class="lugar-img">Convite</div>
+            <div class="lugar-img">O que doar</div>
+            <div class="lugar-img">Baixe as músicas</div>
+            <span class="botao-wf">Ver no mapa</span>
+            <p class="anotacao">Anotação: não há botão de inscrição porque o campo inscricao está vazio.</p>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+      <p class="wf-legenda">Desktop, 1366 px. A ficha continua estreita. As três imagens entram na mesma faixa a partir de 1000 px, dentro dessa coluna.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-desk" aria-label="Wireframe desktop dos detalhes">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span>Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo wf-estreito">
+            <p class="visita">Voltar à agenda</p>
+            <p class="meta">Cultural</p>
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Cantata de Natal no Hospital Pequeno Príncipe</h2>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Quando e onde</h3>
+            <div class="ficha-wf"><span>Data</span><strong>terça-feira, 15 de dezembro de 2026</strong></div>
+            <div class="ficha-wf"><span>Horário</span><strong>19h às 20h</strong></div>
+            <div class="ficha-wf"><span>Local</span><strong>Hospital Pequeno Príncipe</strong></div>
+            <div class="ficha-wf"><span>Endereço</span><strong>Rua Desembargador Motta, 1070 — Água Verde, Curitiba — PR</strong></div>
+            <div class="ficha-wf"><span>Estaca</span><strong>Mãos que Ajudam — Multiestacas Curitiba</strong></div>
+            <div class="ficha-wf"><span>Público</span><strong>Venha cantar você também</strong></div>
+            <h3 class="h2-visita"><span class="nivel">H2</span>Sobre a atividade</h3>
+            <p class="visita">6ª edição, o que doar e o QR das músicas, nos três parágrafos do dado.</p>
+            <div class="grade-3">
+              <div class="lugar-img">Convite</div>
+              <div class="lugar-img">O que doar</div>
+              <div class="lugar-img">Baixe as músicas</div>
+            </div>
+            <span class="botao-wf">Ver no mapa</span>
+          </div>
+          <footer class="wf-rodape"><div><p><strong>Comunicação Curitiba</strong></p></div><div><p><strong>Links rápidos</strong></p><ul><li>Início</li><li>Agenda</li><li>Notícias</li><li>Sobre</li></ul></div><div><p><strong>Links úteis</strong></p><ul><li>Igreja</li><li>Buscar uma capela</li><li>Instagram</li></ul></div><p class="credito">Desenvolvido por Vamelun</p></footer>
+        </article>
+      </div>
+      <p class="wf-legenda">Estado vazio da mesma página, quando o id não existe. O miolo é o mesmo no celular e no desktop.</p>
+      <div class="wf-rolagem">
+        <article class="wf wf-cel" aria-label="Wireframe do estado atividade não encontrada">
+          <header class="wf-topo"><div class="wf-marca">Comunicação Curitiba</div><nav class="wf-menu"><span>Início</span><span>Agenda</span><span>Notícias</span><span>Sobre</span></nav></header>
+          <div class="wf-miolo">
+            <h2 class="h1-visita" style="text-align:left"><span class="nivel">H1</span>Atividade não encontrada</h2>
+            <p class="visita">Não encontramos uma atividade com esse identificador. O link pode estar incompleto ou a atividade saiu da agenda.</p>
+            <span class="botao-wf">Voltar à agenda</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comportamento">
+      <h2>9. Comportamento e navegação</h2>
+      <h3>O que está implementado</h3>
+      <ul>
+        <li>Instagram: o site aponta para https://www.instagram.com/comunicacaocuritibaoficial/ na página Sobre e no rodapé. Não há página que receba um link do Instagram e abra sozinha uma atividade. Quem chega ao site segue o menu até a agenda e depois “Ver detalhes”.</li>
+        <li>Início → “Ver agenda” → card da cantata → “Ver detalhes” → ficha, texto, cartazes e “Ver no mapa”. “Voltar à agenda” desfaz o último passo.</li>
+        <li>Início → carrossel ou “Ver todos os comunicados”, e também Início → “Todas as notícias” quando a seção local estiver visível. A página Notícias lista os comunicados e manda a leitura para a Sala de Imprensa.</li>
+        <li>Início ou rodapé → “Buscar capela” abre https://maps.churchofjesuschrist.org/ em outra aba. O site não desenha o mapa.</li>
+        <li>O carrossel avança a cada 6 segundos, volta do fim para o começo, pausa com o botão Pausar, com o ponteiro, o toque ou o foco, e não anima se o sistema pede menos movimento.</li>
+        <li>O aviso de cookies oferece Aceitar e Recusar, guarda a escolha no navegador e não instala medição de audiência.</li>
+      </ul>
+      <div class="proposta">
+        <h3>Caminho citado que não existe na página</h3>
+        <p>Não há filtros na agenda. Existe CSS sem uso para <code>.filtros</code> e uma função <code>filtrarAtividades</code> em <code>scripts/comum.js</code>, mas nenhum HTML chama isso. O caminho real é início → agenda → detalhe, sem etapa de filtro.</p>
+      </div>
+    </section>
+
+    <section id="acesso">
+      <h2>10. Acessibilidade e desempenho</h2>
+      <p>Medidas que o código já tem:</p>
+      <ul>
+        <li>Idioma <code>pt-BR</code>, link “Pular para o conteúdo”, foco visível e página atual marcada no menu.</li>
+        <li>Botões com nome, inclusive as setas e o Pausar do carrossel. Links externos avisam que abrem outra aba.</li>
+        <li>Textos alternativos nos três cartazes da cantata. O ícone da marca e as fotos dos comunicados não repetem o título que já está ao lado.</li>
+        <li>Links de texto dentro do conteúdo são sublinhados. O menu e os botões se distinguem pela forma, não só pela cor.</li>
+        <li>Um H1 na página inicial, na agenda, em notícias e em sobre, com H2 na sequência. No carrossel da inicial os títulos dos cards são H3.</li>
+        <li>Layout que muda em 639, 640, 700, 720 e 1000 px, como descrito na identidade.</li>
+        <li>O convite da cantata é a imagem que o teste trata como maior elemento da inicial: ela é pedida cedo e não espera a rolagem. As outras duas imagens esperam. O vídeo de Natal carrega na hora porque está no topo.</li>
+        <li>A animação de entrada e o movimento do card respeitam <code>prefers-reduced-motion</code>. O primeiro cartaz da inicial não entra nessa animação.</li>
+        <li>O VLibras é carregado do domínio oficial, com <code>defer</code>. Fontes vêm do Google Fonts. O vídeo vem da Brightcove. Não há biblioteca instalada no projeto.</li>
+      </ul>
+      <p>Pendências encontradas no código, sem mudar as páginas:</p>
+      <ul>
+        <li>A página da atividade guarda dois H1 no arquivo e só corrige o título da aba depois do JavaScript.</li>
+        <li>Agenda, notícias e o detalhe dependem do script para a lista completa. Há texto reserva no <code>noscript</code> da agenda, do detalhe e de notícias.</li>
+        <li>O teste local de Lighthouse, feito nesta máquina em 2 de dezembro de 2026 e não no domínio público, marcou acessibilidade 100, SEO 100, práticas recomendadas 96 e desempenho 94 na inicial. O ponto de práticas recomendadas foi a imagem interna do VLibras, que o site não desenha. Isso não é uma auditoria do site publicado, porque o domínio não abriu.</li>
+      </ul>
+    </section>
+
+    <section id="publicacao">
+      <h2>11. Publicação e manutenção</h2>
+      <table>
+        <thead><tr><th>Item</th><th>O que foi verificado</th></tr></thead>
+        <tbody>
+          <tr><td>Repositório</td><td><code>origin</code> em https://github.com/yapuramatiasmarcelo/comunicacao-curitiba.git, ramo <code>main</code>.</td></tr>
+          <tr><td>Cloudflare Pages</td><td>Não há <code>wrangler.toml</code>, <code>_headers</code>, <code>_redirects</code> nem outro arquivo de Cloudflare no projeto. Não dá para afirmar que esse alojamento está ligado.</td></tr>
+          <tr><td>Domínio</td><td>https://comunicacaocuritiba.com.br não resolveu nome DNS nesta verificação. O domínio não está ativo a partir desta máquina.</td></tr>
+          <tr><td>GitHub Pages</td><td>O workflow diz que não publica o site e não ativa o Pages.</td></tr>
+          <tr><td>Atividades</td><td><code>dados/atividades.js</code> e <code>dados/estacas.js</code>. A agenda e o detalhe leem esses arquivos.</td></tr>
+          <tr><td>Notícias locais</td><td><code>dados/noticias.js</code>, hoje um array vazio.</td></tr>
+          <tr><td>Notícias da Igreja</td><td><code>dados/noticias-igreja.json</code> e <code>dados/noticias-igreja.js</code>. O script <code>scripts/atualizar-noticias-igreja.js</code> lê o RSS da Sala de Imprensa. A ação <code>.github/workflows/noticias-igreja.yml</code> roda a cada seis horas e no acionamento manual, e só grava esses arquivos na ramo atual. Ela não envia o site para um servidor.</td></tr>
+        </tbody>
+      </table>
+      <p>Para uma atividade nova, o registro entra em <code>dados/atividades.js</code> com id, data AAAA-MM-DD, horário, local, endereço, estaca, categoria, público, descrição e imagens. O id vira o endereço <code>atividade.html?id=...</code>. Para um comunicado local, o registro entra em <code>dados/noticias.js</code>. Os comunicados da Igreja acompanham o arquivo gerado, que precisa ir junto no envio manual do site.</p>
+    </section>
+
+    <section id="propostas">
+      <h2>Propostas separadas do que existe</h2>
+      <div class="proposta">
+        <p>Nada desta lista está implementado. Ficam aqui para não se misturar com o site atual.</p>
+        <ul>
+          <li>Publicar o domínio quando o DNS existir e escolher o alojamento. O repositório ainda não configura Cloudflare Pages.</li>
+          <li>Ligar os filtros de estaca e categoria que já estão escritos em <code>scripts/comum.js</code>, se a agenda passar a ter mais de uma atividade.</li>
+          <li>Corrigir o H1 duplo e o título genérico da aba em atividade.html.</li>
+          <li>Acrescentar <code>sitemap.xml</code>, <code>robots.txt</code> e uma imagem de compartilhamento. O teste local de SEO não exige esses arquivos para a nota 100, mas o Google e o WhatsApp usam.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

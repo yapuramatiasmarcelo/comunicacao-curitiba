@@ -1,8 +1,14 @@
 {
   "fonte": "https://noticias-br.aigrejadejesuscristo.org/comunicados-da-imprensa/rss",
   "listagem": "https://noticias-br.aigrejadejesuscristo.org/comunicados-da-imprensa",
-  "atualizadoEm": "2026-12-19T16:54:03.617Z",
+  "atualizadoEm": "2026-12-19T21:08:44.636Z",
   "noticias": [
+    {
+      "titulo": "Líderes apresentarão o tema de 2027 no evento mundial para os jovens intitulado “Alegrar-se em Cristo”",
+      "data": "2026-12-17",
+      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/lideres-apresentarao-o-tema-de-2027-no-evento-mundial-para-os-jovens-intitulado-alegrar-se-em-cristo",
+      "imagem": "https://newsroom.churchofjesuschrist.org/media/500x500/20261025_183553_HWinterton_HMW_6242.jpg"
+    },
     {
       "titulo": "Treinamento Anual do S&I — 2027",
       "data": "2026-12-14",
@@ -146,12 +152,6 @@
       "data": "2026-10-06",
       "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/luz-de-las-naciones-destacara-as-culturas-latinas-2026",
       "imagem": "https://newsroom.churchofjesuschrist.org/media/500x281/LuzDeLasNaciones-0525_HighRes.jpg"
-    },
-    {
-      "titulo": "“Vinde a Cristo”, diz o presidente Oaks na conferência geral",
-      "data": "2026-10-06",
-      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/vinde-a-cristo-diz-o-presidente-oaks-na-conferencia-geral",
-      "imagem": "https://newsroom.churchofjesuschrist.org/media/500x281/20261004_114538_CPowell_5472.jpg"
     }
   ]
 }

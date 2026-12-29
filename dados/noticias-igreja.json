@@ -1,8 +1,20 @@
 {
   "fonte": "https://noticias-br.aigrejadejesuscristo.org/comunicados-da-imprensa/rss",
   "listagem": "https://noticias-br.aigrejadejesuscristo.org/comunicados-da-imprensa",
-  "atualizadoEm": "2026-12-27T22:03:43.857Z",
+  "atualizadoEm": "2026-12-29T23:24:49.136Z",
   "noticias": [
+    {
+      "titulo": "Aprender em casa, participar no domingo: Auxílio para estudo do Novo Testamento em 2027",
+      "data": "2026-12-26",
+      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/aprender-em-casa-participar-no-domingo-auxilio-para-estudo-do-novo-testamento-em-2027",
+      "imagem": "https://newsroom.churchofjesuschrist.org/media/960x540/za599ikduog5zx4n5u0pr5fbm6i0xljftrh01w7i.png"
+    },
+    {
+      "titulo": "100 dias até o início da Comemoração do Templo de Salt Lake",
+      "data": "2026-12-26",
+      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/100-dias-ate-o-inicio-da-comemoracao-do-templo-de-salt-lake",
+      "imagem": "https://newsroom.churchofjesuschrist.org/media/960x540/kxlulevqxirmfhouk2jx41vxmsr5xpjghg865ylj.jpeg"
+    },
     {
       "titulo": "Seis mulheres chamadas para o conselho consultivo geral da Primária",
       "data": "2026-12-22",
@@ -140,18 +152,6 @@
       "data": "2026-10-16",
       "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/lancamento-do-site-do-logotipo-e-do-album-do-tema-dos-jovens-de-2027",
       "imagem": "https://newsroom.churchofjesuschrist.org/media/285x380/Vertical-logo-8liypq6xin282wf6iv8xhe7snirbjfv5n9fqxffb.jpg"
-    },
-    {
-      "titulo": "As inscrições para a RootsTech 2027 já estão abertas",
-      "data": "2026-10-14",
-      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/as-inscricoes-para-a-rootstech-2027-ja-estao-abertas",
-      "imagem": "https://newsroom.churchofjesuschrist.org/media/960x540/787023952_1512706920892064_2198233583180106215_n.jpg"
-    },
-    {
-      "titulo": "A Igreja divulga imagens de projeto de dois templos no Brasil",
-      "data": "2026-10-12",
-      "url": "https://noticias-br.aigrejadejesuscristo.org/artigo/a-igreja-divulga-imagens-de-projeto-de-dois-templos-no-brasil",
-      "imagem": "https://newsroom.churchofjesuschrist.org/media/960x720/Campo-Grande-Brazil-Temple.jpg"
     }
   ]
 }
